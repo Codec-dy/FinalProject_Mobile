@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "166508665820",
+    "project_id": "drivesense-dfba5",
+    "storage_bucket": "drivesense-dfba5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:166508665820:android:f3c32931f8d0c78b804d19",
+        "android_client_info": {
+          "package_name": "com.example.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVu3X3Pmxu81olrw-Zd6q3QFoKKfroaY8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

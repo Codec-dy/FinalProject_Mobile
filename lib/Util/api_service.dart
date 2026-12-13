@@ -6,7 +6,8 @@ class ApiService {
   // Use http://10.0.2.2:8000 for local servers on Android Emulator
   // Use http://localhost:8000 for iOS Simulator or Web
  
-  static const String baseUrl = 'http://10.28.49.75:8000/api';
+  static const String baseUrl = 'https://finalproject-backend-3r92.onrender.com/api';
+  // static const String baseUrl = 'http://10.28.49.75:8000/api';
 
   static Future<Map<String, dynamic>?> sendData({
     required String dest,
@@ -15,7 +16,6 @@ class ApiService {
     final url = Uri.parse('$baseUrl/$dest');
 
     try {
-      print("Sending data to $url with body: $bodyJson");
       final response = await http.post(
         url,
         headers: {
@@ -40,6 +40,64 @@ class ApiService {
       return null;
     }
   }
+
+  static Future<Map<String, dynamic>?> updateData({
+    required String dest,
+    required Map<String, dynamic> bodyJson,
+  }) async {
+    final url = Uri.parse('$baseUrl/$dest');
+
+    try {
+      final response = await http.put(
+        url,
+        headers: {
+          'Content-Type': 'application/json; charset=UTF-8',
+          'Authorization': '******',
+        },
+        body: jsonEncode(bodyJson),
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return jsonDecode(response.body) as Map<String, dynamic>;
+      } else {
+        debugPrint('Server Error (${response.statusCode}): ${response.body}');
+        return null;
+      }
+    } catch (e) {
+      debugPrint('Network error occurred: $e');
+      return null;
+    }
+  }
+
+  static Future<Map<String, dynamic>?> deleteData({
+    required String dest,
+  }) async {
+    final url = Uri.parse('$baseUrl/$dest');
+
+    try {
+      final response = await http.delete(
+        url,
+        headers: {
+          'Content-Type': 'application/json; charset=UTF-8',
+          'Authorization': '******',
+        },
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        if (response.body.isEmpty) {
+          return {'success': true};
+        }
+        return jsonDecode(response.body) as Map<String, dynamic>;
+      } else {
+        debugPrint('Server Error (${response.statusCode}): ${response.body}');
+        return null;
+      }
+    } catch (e) {
+      debugPrint('Network error occurred: $e');
+      return null;
+    }
+  }
+
   static Future<Map<String, dynamic>?> fetchData({
     required String dest,
   }) async {

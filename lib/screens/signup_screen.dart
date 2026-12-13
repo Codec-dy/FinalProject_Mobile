@@ -84,7 +84,7 @@ class VehicleInfoScreen extends StatelessWidget {
         ),
       ),
       body: Padding(
-        padding: EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(2.0),
         child: SignUpCard(data:data),
       ),
     );

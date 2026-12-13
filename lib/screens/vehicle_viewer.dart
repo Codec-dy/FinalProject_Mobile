@@ -25,7 +25,7 @@ class _Vehicle3DTestScreenState
     super.initState();
 
     service = VehicleVisualizationService(
-      baseUrl: 'http://10.28.49.75:8000',
+      baseUrl: 'https://finalproject-backend-3r92.onrender.com',
     );
 
     loadVehicle();

@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:mobile/Util/firebase_api.dart';
 import 'package:provider/provider.dart';
 import "Util/user_data.dart";
 import 'themes/dark_theme.dart';
 import 'services/router.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  await FirebaseApi().initNotifications();
+
   runApp(
     ChangeNotifierProvider(
       create: (_) => UserData.instance,

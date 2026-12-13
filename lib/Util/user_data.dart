@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'api_service.dart';
 
 class UserData extends ChangeNotifier {
-  
   UserData._();
 
   static final UserData instance = UserData._();
@@ -13,7 +12,6 @@ class UserData extends ChangeNotifier {
   Map<String, dynamic>? _maintenanceInfo;
   Map<String, dynamic>? _historyInfo;
   Map<String, dynamic>? _healthInfo;
-
 
   Map<String, dynamic>? get userData => _userData;
   Map<String, dynamic>? get vehicleInfo => _vehicleInfo;
@@ -26,9 +24,22 @@ class UserData extends ChangeNotifier {
   void loadFromLoginResponse(Map<String, dynamic> response) {
     print("Loading user data from login response");
     print(response["diagnosticsInfo"]);
+    _maintenanceInfo = null;
+    _historyInfo = null;
+    _healthInfo = null;
     setUserData(_nestedData(response['userInfo'], 'user'));
     setVehicleInfo(_nestedData(response['vehicleInfo'], 'vehicle'));
-    setDiagnosticInfo(_nestedData2  (response["diagnosticsInfo"], 'diagnostics'));
+    setDiagnosticInfo(_nestedData2(response["diagnosticsInfo"], 'diagnostics'));
+  }
+
+  void clear() {
+    _userData = null;
+    _vehicleInfo = null;
+    _diagnosticInfo = null;
+    _maintenanceInfo = null;
+    _historyInfo = null;
+    _healthInfo = null;
+    notifyListeners();
   }
 
   Future<void> loadFromBackend(String userId) async {
@@ -39,7 +50,8 @@ class UserData extends ChangeNotifier {
       dest: 'vehicleInfo?user_id=${Uri.encodeQueryComponent(userId)}',
     );
     final diagnosticsResponse = await ApiService.fetchData(
-      dest: 'diagnosticsInfo?vehicle_id=${Uri.encodeQueryComponent(vehicleResponse?['vehicle']?['id'] ?? '')}',
+      dest:
+          'diagnosticsInfo?vehicle_id=${Uri.encodeQueryComponent(vehicleResponse?['vehicle']?['id'] ?? '')}',
     );
 
     _userData = _nestedData(userResponse, 'user');
@@ -47,8 +59,9 @@ class UserData extends ChangeNotifier {
     _diagnosticInfo = _nestedData2(diagnosticsResponse, 'diagnostics');
     notifyListeners();
   }
+
   List<Map<String, dynamic>>? _nestedData2(dynamic response, String key) {
-    if (response is! Map<String, dynamic> ) {
+    if (response is! Map<String, dynamic>) {
       return null;
     }
     final data = response[key];
@@ -56,7 +69,7 @@ class UserData extends ChangeNotifier {
   }
 
   Map<String, dynamic>? _nestedData(dynamic response, String key) {
-    if (response is! Map<String, dynamic> ) {
+    if (response is! Map<String, dynamic>) {
       return null;
     }
     final data = response[key];

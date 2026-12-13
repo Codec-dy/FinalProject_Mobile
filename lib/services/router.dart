@@ -7,11 +7,17 @@ import '../screens/signup_screen.dart';
 import '../screens/landing_screen.dart';
 import '../screens/diagnostics_screen.dart';
 import '../screens/predictive_maintenance.dart';
+import '../screens/predictive_system_details.dart';
 import '../widgets/bottom_navbar.dart';
+import '../widgets/predictive_card.dart';
 import '../screens/diagnostic_screen.dart';
 import '../screens/maintenance.dart';
 import '../screens/history_screen.dart';
 import '../screens/home_screen.dart';
+import '../screens/device_auth.dart';
+import '../screens/profile.dart';
+import '../screens/mycar_screen.dart';
+import '../screens/chatbox.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
@@ -62,54 +68,74 @@ class UserSession {
 }
 
 final GoRouter router = GoRouter(
-  initialLocation: '/',
+  initialLocation: '/startup',
   routes: [
-    // Standalone screens (No Bottom Navbar)
     GoRoute(
-      path: '/',
-      builder: (context, state) => const HomeScreen(),
+      path: '/startup',
+      builder: (context, state) => const AuthStartupScreen(),
+    ),
+    // Standalone screens (No Bottom Navbar)
+    GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
+    GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+    GoRoute(
+      path: '/pin_setup',
+      builder: (context, state) =>
+          DevicePinSetupScreen(response: state.extra as Map<String, dynamic>),
     ),
     GoRoute(
-      path: '/login',
-      builder: (context, state) => const LoginScreen(),
+      path: '/pin_unlock',
+      builder: (context, state) => const DevicePinUnlockScreen(),
     ),
     GoRoute(
       path: '/signup',
       builder: (context, state) => const PersonalInfoScreen(),
     ),
-    
+
     GoRoute(
-    path: '/email_verification',
-    builder: (context, state) { 
-      final e = state.extra as Map<String, dynamic>;
-      return SignupScreen(data: e); 
+      path: '/email_verification',
+      builder: (context, state) {
+        final e = state.extra as Map<String, dynamic>;
+        return SignupScreen(data: e);
       },
     ),
 
     GoRoute(
       path: '/vehicle_info',
-      builder: (context, state) { 
+      builder: (context, state) {
         final e = state.extra as Map<String, dynamic>;
-        return VehicleInfoScreen(data: e); 
-        },
+        return VehicleInfoScreen(data: e);
+      },
     ),
 
     GoRoute(
       path: '/diagnostic',
-      builder: (context, state) { 
+      builder: (context, state) {
         final e = state.extra as Map<String, dynamic>;
-        return DiagnosticScreen(data: e); 
-        },
+        return DiagnosticScreen(data: e);
+      },
     ),
 
     GoRoute(
       path: '/trip',
-      builder: (context, state) => const TripDetailsScreen(),
+      builder: (context, state) {
+        final Map<dynamic, dynamic> telemetryData =
+            state.extra as Map<dynamic, dynamic>;
+        return TripDetailsScreen(telemetryData: telemetryData);
+      },
     ),
     GoRoute(
       path: '/notifications',
       builder: (context, state) => const NotificationsScreen(),
-    ), 
+    ),
+    GoRoute(
+      path: '/profile',
+      builder: (context, state) => const ProfileScreen(),
+    ),
+    GoRoute(path: '/my-car', builder: (context, state) => const MyCarScreen()),
+    GoRoute(
+      path: '/chatbox',
+      builder: (context, state) => const ChatboxScreen(),
+    ),
     // Shell Route for Tab Navigation (Persistent Navbar)
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
@@ -142,6 +168,14 @@ final GoRouter router = GoRouter(
             GoRoute(
               path: '/predictive_maintenance',
               builder: (context, state) => const PredictiveMaintenanceScreen(),
+              routes: [
+                GoRoute(
+                  path: 'details',
+                  builder: (context, state) => PredictiveSystemDetailsScreen(
+                    system: state.extra as PredictiveSystem,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -158,10 +192,10 @@ final GoRouter router = GoRouter(
           routes: [
             GoRoute(
               path: '/history',
-              builder: (context, state) =>  HistoryScreen(),
+              builder: (context, state) => HistoryScreen(),
             ),
           ],
-        )
+        ),
       ],
     ),
   ],
